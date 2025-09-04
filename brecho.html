@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brechó Connect - Compre e Venda Roupas Usadas</title>
+    <meta name="description" content="Plataforma para comprar, vender e trocar roupas em brechós. Encontre peças únicas ou venda seus itens parados.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .search-bar {
+            display: flex;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #5a6fd8;
+        }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category:hover, .category.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-post {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+
+        .btn-post:hover {
+            transform: scale(1.1);
+            background: #5a6fd8;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-info {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            line-height: 1.3;
+            min-height: 40px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .product-location {
+            font-size: 0.8rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex: 1;
+        }
+
+        .location-icon {
+            font-size: 0.9rem;
+        }
+
+        .contact-btn {
+            display: block;
+            background: #25D366;
+            color: white;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #128C7E;
+        }
+
+        .contact-btn i {
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
+
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 99;
+        }
+
+        .tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 25%;
+            padding: 10px 0;
+            color: #666;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tab i {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .post-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+        }
+
+        .post-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 12px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .close-modal {
+            background: #f1f1f1;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .upload-image {
+            border: 2px dashed #ddd;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .upload-image i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .upload-image p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .favorites-page, .my-posts-page, .profile-page {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+            text-align: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .whatsapp-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 300;
+        }
+
+        .whatsapp-modal.active {
+            display: flex;
+        }
+
+        .whatsapp-content {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .whatsapp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .whatsapp-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .close-whatsapp {
+            background: #f1f1f1;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .product-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .product-details h3 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+
+        .product-details p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .whatsapp-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .whatsapp-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .cancel-btn {
+            background: #f1f1f1;
+            color: #333;
+        }
+
+        .confirm-btn {
+            background: #25D366;
+            color: white;
+        }
+
+        .product-condition {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .product-size {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 15px;
+            }
+            
+            header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .product-card {
+                height: 260px;
+            }
+            
+            .product-image {
+                height: 130px;
+            }
+            
+            .product-title {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brechó Connect</h1>
+            <p>Encontre peças únicas ou venda suas roupas paradas</p>
+        </header>
+
+        <div id="home-page">
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar roupas, marcas, tamanhos...">
+                <button>🔍</button>
+            </div>
+
+            <div class="categories">
+                <div class="category active">Tudo</div>
+                <div class="category">Feminino</div>
+                <div class="category">Masculino</div>
+                <div class="category">Infantil</div>
+                <div class="category">Calçados</div>
+                <div class="category">Acessórios</div>
+                <div class="category">Vintage</div>
+            </div>
+
+            <div class="products" id="products-list">
+                <div class="empty-state" style="grid-column: 1 / -1; padding: 40px 0;">
+                    <i>🛍️</i>
+                    <h3>Nenhum produto disponível</h3>
+                    <p>Seja o primeiro a publicar um produto no brechó!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="favorites-page" class="favorites-page">
+            <h2 class="page-title">Favoritos ❤️</h2>
+            <div class="empty-state">
+                <i>❤️</i>
+                <h3>Nenhum favorito ainda</h3>
+                <p>Adicione produtos aos favoritos para encontrá-los facilmente aqui</p>
+            </div>
+        </div>
+
+        <div id="my-posts-page" class="my-posts-page">
+            <h2 class="page-title">Meus Anúncios 📌</h2>
+            <div class="empty-state">
+                <i>📌</i>
+                <h3>Você ainda não publicou nada</h3>
+                <p>Clique no botão + para publicar seu primeiro produto</p>
+            </div>
+            <div class="products" id="my-posts-list">
+                <!-- Meus anúncios aparecerão aqui -->
+            </div>
+        </div>
+
+        <div id="profile-page" class="profile-page">
+            <h2 class="page-title">Perfil 👤</h2>
+            <div style="text-align: center; padding: 20px;">
+                <div style="width: 80px; height: 80px; background: #667eea; border-radius: 50%; margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem;">👤</div>
+                <h3 id="user-name">Usuário</h3>
+                <p id="user-location" style="color: #666; margin: 10px 0;">Localização não definida</p>
+                <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px; text-align: left;">
+                    <p><strong>Email:</strong> <span id="user-email">Não definido</span></p>
+                    <p><strong>Telefone:</strong> <span id="user-phone">Não definido</span></p>
+                    <p><strong>Anúncios:</strong> <span id="user-posts">0</span></p>
+                </div>
+                <button id="edit-profile" style="background: #667eea; color: white; border: none; padding: 12px 25px; border-radius: 8px; font-size: 1rem; cursor: pointer;">Editar Perfil</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-post">+</button>
+
+    <div class="post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Publicar Produto</h2>
+                <button class="close-modal">×</button>
+            </div>
+            
+            <form id="post-form">
+                <div class="upload-image">
+                    <i>📷</i>
+                    <p>Adicionar fotos do produto</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title">Título do Produto</label>
+                    <input type="text" id="title" placeholder="Ex: Vestido Floral de Algodão" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Categoria</label>
+                    <select id="category" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="infantil">Infantil</option>
+                        <option value="calcados">Calçados</option>
+                        <option value="acessorios">Acessórios</option>
+                        <option value="vintage">Vintage</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="size">Tamanho</label>
+                    <input type="text" id="size" placeholder="Ex: M, 38, G" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Preço (R$)</label>
+                    <input type="number" id="price" placeholder="0,00" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="condition">Estado de Conservação</label>
+                    <select id="condition" required>
+                        <option value="">Selecione o estado</option>
+                        <option value="excelente">Excelente - Como novo</option>
+                        <option value="bom">Bom - Pouco uso</option>
+                        <option value="regular">Regular - Algum desgaste</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Descrição</label>
+                    <textarea id="description" placeholder="Descreva o produto, detalhes, marca, tecido, etc."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Localização</label>
+                    <input type="text" id="location" placeholder="Bairro, Cidade" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Telefone para contato (WhatsApp)</label>
+                    <input type="tel" id="phone" placeholder="(11) 99999-8888" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Publicar Produto</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="whatsapp-modal">
+        <div class="whatsapp-content">
+            <div class="whatsapp-header">
+                <h2>Entrar em Contato</h2>
+                <button class="close-whatsapp">×</button>
+            </div>
+            
+            <div class="product-details">
+                <h3 id="whatsapp-product-title">Produto</h3>
+                <p><strong>Preço:</strong> <span id="whatsapp-product-price">R$ 0,00</span></p>
+                <p><strong>Localização:</strong> <span id="whatsapp-product-location">Localização</span></p>
+                <p><strong>Tamanho:</strong> <span id="whatsapp-product-size">Tamanho</span></p>
+                <p><strong>Estado:</strong> <span id="whatsapp-product-condition">Estado</span></p>
+                <p><strong>Telefone:</strong> <span id="whatsapp-product-phone">(00) 00000-0000</span></p>
+            </div>
+            
+            <p style="margin-bottom: 20px; font-size: 0.95rem;">Você gostaria de entrar em contato com o vendedor para verificar se o produto ainda está disponível?</p>
+            
+            <div class="whatsapp-actions">
+                <button class="whatsapp-btn cancel-btn">Cancelar</button>
+                <button class="whatsapp-btn confirm-btn" id="whatsapp-confirm">Sim, entrar em contato</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <div class="tab active" data-page="home">
+            <i>🏠</i>
+            <span>Início</span>
+        </div>
+        <div class="tab" data-page="favorites">
+            <i>❤️</i>
+            <span>Favoritos</span>
+        </div>
+        <div class="tab" data-page="my-posts">
+            <i>📌</i>
+            <span>Meus Anúncios</span>
+        </div>
+        <div class="tab" data-page="profile">
+            <i>👤</i>
+            <span>Perfil</span>
+        </div>
+    </div>
+
+    <script>
+        // Dados do usuário
+        const user = {
+            name: 'Usuário',
+            email: 'Não definido',
+            phone: 'Não definido',
+            location: 'Não definida'
+        };
+
+        // Produtos disponíveis (inicialmente vazio)
+        let products = [];
+
+        // Meus anúncios
+        let myPosts = [];
+
+        // Favoritos
+        let favorites = [];
+
+        // Produto atual para contato
+        let currentContactProduct = null;
+
+        // Páginas
+        const pages = {
+            home: document.getElementById('home-page'),
+            favorites: document.getElementById('favorites-page'),
+            myPosts: document.getElementById('my-posts-page'),
+            profile: document.getElementById('profile-page')
+        };
+
+        // Modais
+        const postModal = document.querySelector('.post-modal');
+        const whatsappModal = document.querySelector('.whatsapp-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const closeWhatsapp = document.querySelector('.close-whatsapp');
+        const postForm = document.getElementById('post-form');
+
+        // Abas de navegação
+        const tabs = document.querySelectorAll('.tab');
+        
+        // Função para mostrar página
+        function showPage(pageName) {
+            // Esconder todas as páginas
+            Object.values(pages).forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Remover classe active de todas as abas
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar página selecionada
+            pages[pageName].style.display = 'block';
+            
+            // Adicionar classe active na aba selecionada
+            document.querySelector(`.tab[data-page="${pageName}"]`).classList.add('active');
+            
+            // Atualizar conteúdo da página se necessário
+            if (pageName === 'home') {
+                renderProducts(products);
+            } else if (pageName === 'my-posts') {
+                renderMyPosts();
+            } else if (pageName === 'profile') {
+                updateProfile();
+            }
+        }
+
+        // Renderizar produtos na página inicial
+        function renderProducts(productList) {
+            const productsList = document.getElementById('products-list');
+            productsList.innerHTML = '';
+            
+            if (productList.length === 0) {
+                productsList.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1; padding: 40px 0;">
+                        <i>🛍️</i>
+                        <h3>Nenhum produto encontrado</h3>
+                        <p>Experimente alterar os filtros ou publique seu primeiro produto</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            productList.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.title}</h3>
+                        <p class="product-price">R$ ${product.price.toFixed(2).replace('.', ',')}</p>
+                        <p class="product-size">Tamanho: ${product.size}</p>
+                        <p class="product-condition">${product.condition === 'excelente' ? '✨ Excelente' : product.condition === 'bom' ? '👍 Bom' : '🆗 Regular'}</p>
+                        <p class="product-location"><span class="location-icon">📍</span> ${product.location}</p>
+                        <a href="#" class="contact-btn" data-product-id="${product.id}">
+                            <i>💬</i> Entrar em contato
+                        </a>
+                    </div>
+                `;
+                
+                // Adicionar evento de clique no produto
+                productCard.querySelector('.product-image').addEventListener('click', () => {
+                    let descriptionText = `Detalhes do produto:\n\nNome: ${product.title}\nPreço: R$ ${product.price.toFixed(2).replace('.', ',')}\nLocalização: ${product.location}\nTamanho: ${product.size}\nEstado: ${product.condition === 'excelente' ? 'Excelente - Como novo' : product.condition === 'bom' ? 'Bom - Pouco uso' : 'Regular - Algum desgaste'}\nCategoria: ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}`;
+                    
+                    if (product.description && product.description.trim() !== '') {
+                        descriptionText += `\n\nDescrição: ${product.description}`;
+                    }
+                    
+                    alert(descriptionText);
+                });
+                
+                // Adicionar evento de clique no botão de contato
+                productCard.querySelector('.contact-btn').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    currentContactProduct = product;
+                    showWhatsappModal();
+                });
+                
+                productsList.appendChild(productCard);
+            });
+        }
+
+        // Mostrar modal de WhatsApp
+        function showWhatsappModal() {
+            if (!currentContactProduct) return;
+            
+            document.getElementById('whatsapp-product-title').textContent = currentContactProduct.title;
+            document.getElementById('whatsapp-product-price').textContent = `R$ ${currentContactProduct.price.toFixed(2).replace('.', ',')}`;
+            document.getElementById('whatsapp-product-location').textContent = currentContactProduct.location;
+            document.getElementById('whatsapp-product-size').textContent = currentContactProduct.size;
+            document.getElementById('whatsapp-product-condition').textContent = currentContactProduct.condition === 'excelente' ? 'Excelente - Como novo' : currentContactProduct.condition === 'bom' ? 'Bom - Pouco uso' : 'Regular - Algum desgaste';
+            document.getElementById('whatsapp-product-phone').textContent = currentContactProduct.phone || '(00) 00000-0000';
+            
+            whatsappModal.classList.add('active');
+        }
+
+        // Renderizar meus anúncios
+        function renderMyPosts() {
+            const myPostsList = document.getElementById('my-posts-list');
+            const emptyState = document.querySelector('#my-posts-page .empty-state');
+            
+            if (myPosts.length === 0) {
+                myPostsList.style.display = 'none';
+                emptyState.style.display = 'block';
+            } else {
+                myPostsList.style.display = 'grid';
+                emptyState.style.display = 'none';
+                myPostsList.innerHTML = '';
+                
+                myPosts.forEach(post => {
+                    const postCard = document.createElement('div');
+                    postCard.className = 'product-card';
+                    postCard.innerHTML = `
+                        <img src="${post.image}" alt="${post.title}" class="product-image">
+                        <div class="product-info">
+                            <h3 class="product-title">${post.title}</h3>
+                            <p class="product-price">R$ ${post.price.toFixed(2).replace('.', ',')}</p>
+                            <p class="product-size">Tamanho: ${post.size}</p>
+                            <p class="product-condition">${post.condition === 'excelente' ? '✨ Excelente' : post.condition === 'bom' ? '👍 Bom' : '🆗 Regular'}</p>
+                            <p class="product-location"><span class="location-icon">📍</span> ${post.location}</p>
+                            <p style="font-size: 0.8rem; color: #666;">📱 ${post.phone}</p>
+                        </div>
+                    `;
+                    
+                    // Adicionar evento de clique
+                    postCard.addEventListener('click', () => {
+                        const action = prompt(`Opções para "${post.title}":\n1. Editar\n2. Excluir\n3. Cancelar\n\nDigite o número da opção:`, '3');
+                        
+                        if (action === '2') {
+                            if (confirm(`Tem certeza que deseja excluir "${post.title}"?`)) {
+                                myPosts = myPosts.filter(p => p.id !== post.id);
+                                // Remover também da lista de produtos
+                                products = products.filter(p => p.id !== post.id);
+                                renderMyPosts();
+                                renderProducts(products);
+                                updateProfile();
+                                showPage('my-posts');
+                            }
+                        } else if (action === '1') {
+                            alert('Funcionalidade de edição em desenvolvimento');
+                        }
+                    });
+                    
+                    myPostsList.appendChild(postCard);
+                });
+            }
+        }
+
+        // Atualizar informações do perfil
+        function updateProfile() {
+            document.getElementById('user-name').textContent = user.name;
+            document.getElementById('user-email').textContent = user.email;
+            document.getElementById('user-phone').textContent = user.phone;
+            document.getElementById('user-location').textContent = user.location;
+            document.getElementById('user-posts').textContent = myPosts.length;
+        }
+
+        // Abrir e fechar modal de publicação
+        const btnPost = document.querySelector('.btn-post');
+
+        btnPost.addEventListener('click', () => {
+            postModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            postModal.classList.remove('active');
+        });
+
+        // Fechar modal ao clicar fora
+        postModal.addEventListener('click', (e) => {
+            if (e.target === postModal) {
+                postModal.classList.remove('active');
+            }
+        });
+
+        // Abrir e fechar modal de WhatsApp
+        closeWhatsapp.addEventListener('click', () => {
+            whatsappModal.classList.remove('active');
+            currentContactProduct = null;
+        });
+
+        whatsappModal.addEventListener('click', (e) => {
+            if (e.target === whatsappModal) {
+                whatsappModal.classList.remove('active');
+                currentContactProduct = null;
+            }
+        });
+
+        // Ações do modal de WhatsApp
+        document.querySelector('.cancel-btn').addEventListener('click', () => {
+            whatsappModal.classList.remove('active');
+            currentContactProduct = null;
+        });
+
+        document.getElementById('whatsapp-confirm').addEventListener('click', () => {
+            if (!currentContactProduct) return;
+            
+            const message = encodeURIComponent(`Olá! Vi seu anúncio sobre o(a) ${currentContactProduct.title} no Brechó Connect. O produto ainda está disponível?`);
+            const phone = currentContactProduct.phone ? currentContactProduct.phone.replace(/\D/g, '') : '';
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
+            
+            // Em ambiente real, isso abriria o WhatsApp
+            alert(`Em um app real, você seria direcionado para o WhatsApp para conversar com o vendedor.\n\nTelefone: ${currentContactProduct.phone}\nMensagem: ${decodeURIComponent(message)}`);
+            
+            whatsappModal.classList.remove('active');
+            currentContactProduct = null;
+        });
+
+        // Enviar formulário de publicação
+        postForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value;
+            const category = document.getElementById('category').value;
+            const size = document.getElementById('size').value;
+            const price = parseFloat(document.getElementById('price').value);
+            const condition = document.getElementById('condition').value;
+            const description = document.getElementById('description').value;
+            const location = document.getElementById('location').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Validar campos
+            if (!title || !category || !size || !price || !location || !phone) {
+                alert('Por favor, preencha todos os campos obrigatórios, incluindo o telefone para contato.');
+                return;
+            }
+            
+            if (price <= 0) {
+                alert('O preço deve ser maior que zero.');
+                return;
+            }
+            
+            if (!/\(\d{2}\)\s\d{5}-\d{4}/.test(phone) && !/\d{11}/.test(phone.replace(/\D/g, ''))) {
+                alert('Por favor, insira um número de telefone válido para WhatsApp (ex: (11) 99999-8888).');
+                return;
+            }
+            
+            // Gerar ID único
+            const newId = Math.max(0, ...products.map(p => p.id), ...myPosts.map(p => p.id)) + 1;
+            
+            // Criar novo produto
+            const newPost = {
+                id: newId,
+                title: title,
+                price: price,
+                location: location,
+                image: `https://placehold.co/300x300/f8f9fa/667eea?text=${encodeURIComponent(title.substring(0, 10))}`,
+                category: category,
+                size: size,
+                condition: condition,
+                description: description,
+                phone: phone
+            };
+            
+            // Adicionar aos meus anúncios
+            myPosts.push(newPost);
+            
+            // Adicionar aos produtos disponíveis
+            products.push(newPost);
+            
+            // Atualizar interface
+            renderMyPosts();
+            renderProducts(products);
+            updateProfile();
+            
+            // Fechar modal e limpar formulário
+            postModal.classList.remove('active');
+            postForm.reset();
+            
+            // Mostrar mensagem de sucesso
+            alert('Produto publicado com sucesso! Agora está disponível para todos os usuários.');
+        });
+
+        // Alternar categorias
+        const categories = document.querySelectorAll('.category');
+        categories.forEach(category => {
+            category.addEventListener('click', () => {
+                categories.forEach(c => c.classList.remove('active'));
+                category.classList.add('active');
+                
+                const categoryFilter = category.textContent.toLowerCase();
+                
+                if (categoryFilter === 'tudo') {
+                    renderProducts(products);
+                } else {
+                    const filteredProducts = products.filter(product => {
+                        if (categoryFilter === 'calçados') return product.category === 'calcados';
+                        if (categoryFilter === 'acessórios') return product.category === 'acessorios';
+                        if (categoryFilter === 'vintage') return product.category === 'vintage';
+                        return product.category === categoryFilter;
+                    });
+                    renderProducts(filteredProducts);
+                }
+            });
+        });
+
+        // Navegação entre abas
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const pageName = tab.getAttribute('data-page');
+                showPage(pageName);
+            });
+        });
+
+        // Simular upload de imagem
+        const uploadImage = document.querySelector('.upload-image');
+        uploadImage.addEventListener('click', () => {
+            alert('Clique para selecionar uma imagem do seu dispositivo ou tire uma foto.');
+        });
+
+        // Botão de editar perfil
+        document.getElementById('edit-profile').addEventListener('click', () => {
+            const newName = prompt('Digite seu nome completo:', user.name);
+            if (newName && newName.trim() !== '') {
+                user.name = newName.trim();
+            }
+            
+            const newEmail = prompt('Digite seu e-mail:', user.email);
+            if (newEmail && newEmail.trim() !== '' && newEmail.includes('@')) {
+                user.email = newEmail.trim();
+            }
+            
+            const newPhone = prompt('Digite seu telefone para contato (WhatsApp):', user.phone);
+            if (newPhone && newPhone.trim() !== '') {
+                user.phone = newPhone.trim();
+            }
+            
+            const newLocation = prompt('Digite sua localização (bairro, cidade):', user.location);
+            if (newLocation && newLocation.trim() !== '') {
+                user.location = newLocation.trim();
+            }
+            
+            updateProfile();
+            alert('Perfil atualizado com sucesso!');
+        });
+
+        // Inicializar a aplicação mostrando a página inicial
+        showPage('home');
+    </script>
+</body>
+</html>
